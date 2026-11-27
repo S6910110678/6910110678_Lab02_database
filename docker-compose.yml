@@ -1,0 +1,17 @@
+# ขั้นตอนที่ 1 รัน PostgreSQL ด้วย DOCKER และเชื่อมต่อผ่าน VS Code Database Client
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: lab02_computer_store_pg
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-store_admin}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-store_pass_4845}
+      POSTGRES_DB: ${POSTGRES_DB:-computer_store_db}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    restart: unless-stopped
+  
+volumes:
+  pgdata:
